@@ -1,0 +1,6 @@
+# O(n) время, O(1) память
+def climb_stairs(n: int) -> int:
+    a, b = 1, 1
+    for _ in range(n):
+        a, b = b, a + b
+    return a

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blind 75</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/vendor/codemirror/codemirror.min.css">
+<link rel="stylesheet" href="/static/style.css">
+<script>
+  // тема применяется до отрисовки, чтобы не мигало
+  try { const t = localStorage.getItem("algo.theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <div class="side-head">
+      <a href="#/" class="brand" title="Главная">
+        <span class="brand-mark">75</span>
+        <span class="brand-text">Blind 75</span>
+      </a>
+      <button id="theme-btn" class="icon-btn" title="Тема: системная">◐</button>
+    </div>
+    <div class="side-progress">
+      <div class="side-progress-row"><span>Решено</span><b id="solved-count">0/75</b></div>
+      <div class="bar"><div id="solved-bar" class="bar-fill"></div></div>
+    </div>
+    <div class="side-tools">
+      <input id="search" type="search" placeholder="Поиск задачи…" autocomplete="off" spellcheck="false">
+      <div class="chips" id="status-filter">
+        <button data-v="all" class="chip on">Все</button>
+        <button data-v="todo" class="chip">Новые</button>
+        <button data-v="attempted" class="chip">Пробовал</button>
+        <button data-v="solved" class="chip">Решены</button>
+      </div>
+      <div class="chips" id="diff-filter">
+        <button data-v="Easy" class="chip on diff-e">Easy</button>
+        <button data-v="Medium" class="chip on diff-m">Medium</button>
+        <button data-v="Hard" class="chip on diff-h">Hard</button>
+      </div>
+      <div class="side-actions">
+        <button id="next-btn" class="btn btn-small">Следующая нерешённая</button>
+        <button id="random-btn" class="btn btn-small btn-ghost btn-icon" title="Случайная нерешённая задача"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><circle cx="8.5" cy="8.5" r="1.3" class="dot"/><circle cx="15.5" cy="15.5" r="1.3" class="dot"/><circle cx="12" cy="12" r="1.3" class="dot"/><circle cx="15.5" cy="8.5" r="1.3" class="dot"/><circle cx="8.5" cy="15.5" r="1.3" class="dot"/></svg></button>
+      </div>
+    </div>
+    <nav id="problem-list"></nav>
+  </aside>
+  <div class="gutter gutter-v" data-resize="sidebar"></div>
+
+  <main id="main">
+    <section id="home" class="home"></section>
+
+    <section id="workspace" hidden>
+      <div id="problem-pane">
+        <div class="tabs">
+          <button class="tab on" data-tab="statement">Условие</button>
+          <button class="tab" data-tab="hints">Подсказки <span id="hint-count" class="tab-badge"></span></button>
+          <button class="tab" data-tab="solution">Решение</button>
+          <button class="tab tab-claude" data-tab="claude" title="Интервьюер: подсказки, ревью, мок-интервью">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 17h-8l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 5 5z"/></svg>Claude</button>
+        </div>
+        <div class="tab-body">
+          <div data-panel="statement" id="statement"></div>
+          <div data-panel="hints" id="hints" hidden></div>
+          <div data-panel="solution" id="solution" hidden></div>
+          <div data-panel="claude" id="claude-panel" hidden></div>
+        </div>
+      </div>
+      <div class="gutter gutter-v" data-resize="problem"></div>
+      <div id="code-pane">
+        <div class="toolbar">
+          <span class="file-path" id="file-path"></span>
+          <span class="save-state" id="save-state"></span>
+          <span class="spacer"></span>
+          <button id="timer-btn" class="btn btn-ghost btn-timer" title="Старт/стоп таймера решения">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5M12 2.5V5"/></svg><span id="timer-text">Таймер</span>
+          </button>
+          <button id="reset-btn" class="btn btn-ghost" title="Вернуть заглушку (текущий код сохранится в .attempts/)">Сбросить</button>
+          <button id="run-btn" class="btn btn-primary" title="Ctrl+Enter">▶ Запустить <kbd>Ctrl+Enter</kbd></button>
+        </div>
+        <div id="editor"></div>
+        <div class="gutter gutter-h" data-resize="results"></div>
+        <div id="results"></div>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="toast" hidden></div>
+
+<script src="/static/vendor/codemirror/codemirror.min.js"></script>
+<script src="/static/vendor/codemirror/python.min.js"></script>
+<script src="/static/vendor/codemirror/matchbrackets.min.js"></script>
+<script src="/static/vendor/codemirror/closebrackets.min.js"></script>
+<script src="/static/vendor/codemirror/active-line.min.js"></script>
+<script src="/static/vendor/codemirror/comment.min.js"></script>
+<script src="/static/chat.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

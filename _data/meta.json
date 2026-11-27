@@ -1,0 +1,1202 @@
+[
+ {
+  "id": 1,
+  "slug": "contains_duplicate",
+  "title": "Contains Duplicate",
+  "difficulty": "Easy",
+  "url": "https://leetcode.com/problems/contains-duplicate/",
+  "premium": false,
+  "topic": "01_arrays_hashing",
+  "topic_title": "Массивы и хеширование",
+  "path": "problems/01_arrays_hashing/contains_duplicate.py",
+  "statement": "Дан массив целых чисел nums. Верните True, если какое-то значение встречается\nв нём хотя бы дважды, и False, если все элементы различны.\n\n    nums = [1, 2, 3, 1]  ->  True\n    nums = [1, 2, 3, 4]  ->  False\n\nОжидается O(n) по времени.",
+  "hints": [
+   "Перебор всех пар — O(n²). Какая структура данных отвечает на вопрос «я это уже видел?» за O(1)?",
+   "Идите по массиву и складывайте элементы в set; если элемент уже в set — дубликат найден."
+  ]
+ },
+ {
+  "id": 2,
+  "slug": "valid_anagram",
+  "title": "Valid Anagram",
+  "difficulty": "Easy",
+  "url": "https://leetcode.com/problems/valid-anagram/",
+  "premium": false,
+  "topic": "01_arrays_hashing",
+  "topic_title": "Массивы и хеширование",
+  "path": "problems/01_arrays_hashing/valid_anagram.py",
+  "statement": "Даны строки s и t. Верните True, если t — анаграмма s (те же буквы\nв том же количестве, порядок любой).\n\n    s = \"anagram\", t = \"nagaram\"  ->  True\n    s = \"rat\", t = \"car\"          ->  False",
+  "hints": [
+   "Анаграммы совпадают после сортировки — это O(n log n). Можно ли быстрее?",
+   "Посчитайте частоты букв (dict или Counter) для обеих строк и сравните их; заранее проверьте длины."
+  ]
+ },
+ {
+  "id": 3,
+  "slug": "two_sum",
+  "title": "Two Sum",
+  "difficulty": "Easy",
+  "url": "https://leetcode.com/problems/two-sum/",
+  "premium": false,
+  "topic": "01_arrays_hashing",
+  "topic_title": "Массивы и хеширование",
+  "path": "problems/01_arrays_hashing/two_sum.py",
+  "statement": "Дан массив nums и число target. Верните индексы двух разных элементов,\nсумма которых равна target. Гарантируется, что решение ровно одно.\nПорядок индексов в ответе не важен.\n\n    nums = [2, 7, 11, 15], target = 9  ->  [0, 1]\n    nums = [3, 2, 4], target = 6       ->  [1, 2]\n\nОжидается O(n) по времени.",
+  "hints": [
+   "Для каждого x нужно быстро узнать, встречалось ли раньше число target - x и где.",
+   "Один проход со словарём {значение: индекс}: сначала ищем target - x, потом кладём x."
+  ]
+ },
+ {
+  "id": 4,
+  "slug": "group_anagrams",
+  "title": "Group Anagrams",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/group-anagrams/",
+  "premium": false,
+  "topic": "01_arrays_hashing",
+  "topic_title": "Массивы и хеширование",
+  "path": "problems/01_arrays_hashing/group_anagrams.py",
+  "statement": "Дан массив строк strs. Сгруппируйте анаграммы вместе.\nПорядок групп и порядок строк внутри группы не важны.\n\n    strs = [\"eat\", \"tea\", \"tan\", \"ate\", \"nat\", \"bat\"]\n    ->  [[\"bat\"], [\"nat\", \"tan\"], [\"ate\", \"eat\", \"tea\"]]",
+  "hints": [
+   "Нужен ключ, одинаковый у всех анаграмм и разный у остальных строк.",
+   "Ключ — sorted(s) в виде кортежа/строки или кортеж из 26 счётчиков букв. Группируйте через defaultdict(list)."
+  ]
+ },
+ {
+  "id": 5,
+  "slug": "top_k_frequent",
+  "title": "Top K Frequent Elements",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/top-k-frequent-elements/",
+  "premium": false,
+  "topic": "01_arrays_hashing",
+  "topic_title": "Массивы и хеширование",
+  "path": "problems/01_arrays_hashing/top_k_frequent.py",
+  "statement": "Дан массив nums и число k. Верните k самых частых элементов (в любом порядке).\nГарантируется, что ответ однозначен.\n\n    nums = [1, 1, 1, 2, 2, 3], k = 2  ->  [1, 2]\n    nums = [1], k = 1                 ->  [1]\n\nОжидается лучше, чем O(n log n).",
+  "hints": [
+   "Сначала посчитайте частоты. Как выбрать k наибольших без полной сортировки?",
+   "Куча размера k даёт O(n log k). Ещё быстрее — bucket sort: buckets[частота] = список чисел, идти с конца."
+  ]
+ },
+ {
+  "id": 6,
+  "slug": "product_except_self",
+  "title": "Product of Array Except Self",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/product-of-array-except-self/",
+  "premium": false,
+  "topic": "01_arrays_hashing",
+  "topic_title": "Массивы и хеширование",
+  "path": "problems/01_arrays_hashing/product_except_self.py",
+  "statement": "Дан массив nums. Верните массив answer, где answer[i] — произведение всех\nэлементов nums, кроме nums[i]. Деление использовать нельзя.\n\n    nums = [1, 2, 3, 4]        ->  [24, 12, 8, 6]\n    nums = [-1, 1, 0, -3, 3]   ->  [0, 0, 9, 0, 0]\n\nОжидается O(n) по времени и O(1) доп. памяти (выходной массив не считается).",
+  "hints": [
+   "answer[i] = (произведение всего слева от i) * (произведение всего справа от i).",
+   "Первым проходом слева направо запишите префиксные произведения в answer, вторым проходом справа налево домножайте на накопленный суффикс."
+  ]
+ },
+ {
+  "id": 7,
+  "slug": "encode_decode_strings",
+  "title": "Encode and Decode Strings",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/encode-and-decode-strings/",
+  "premium": true,
+  "topic": "01_arrays_hashing",
+  "topic_title": "Массивы и хеширование",
+  "path": "problems/01_arrays_hashing/encode_decode_strings.py",
+  "statement": "Реализуйте класс Codec:\n  encode(strs) — превращает список строк в одну строку;\n  decode(s)    — восстанавливает исходный список.\nСтроки могут содержать любые символы, включая разделители, цифры и юникод.\ndecode вызывается на другом экземпляре Codec, поэтому хранить состояние нельзя.\n\n    decode(encode([\"lint\", \"code\", \"love\", \"you\"]))  ->  [\"lint\", \"code\", \"love\", \"you\"]\n    decode(encode([]))  ->  []        decode(encode([\"\"]))  ->  [\"\"]",
+  "hints": [
+   "Любой символ-разделитель может встретиться внутри строки. Как сделать так, чтобы decode знал, где кончается строка?",
+   "Пишите перед каждой строкой её длину и разделитель: '4#lint4#code'. decode читает число до '#', затем ровно столько символов."
+  ]
+ },
+ {
+  "id": 8,
+  "slug": "longest_consecutive",
+  "title": "Longest Consecutive Sequence",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/longest-consecutive-sequence/",
+  "premium": false,
+  "topic": "01_arrays_hashing",
+  "topic_title": "Массивы и хеширование",
+  "path": "problems/01_arrays_hashing/longest_consecutive.py",
+  "statement": "Дан неотсортированный массив nums. Верните длину самой длинной\nпоследовательности подряд идущих целых чисел (элементы могут стоять где угодно).\n\n    nums = [100, 4, 200, 1, 3, 2]  ->  4   (1, 2, 3, 4)\n    nums = [0, 3, 7, 2, 5, 8, 4, 6, 0, 1]  ->  9\n\nОжидается O(n) по времени.",
+  "hints": [
+   "Сортировка даёт O(n log n). С set можно проверять «есть ли x+1» за O(1).",
+   "Начинайте счёт только с x, у которых нет x-1 в set (начало цепочки), и идите вверх, пока x+1 есть. Каждый элемент посещается O(1) раз."
+  ]
+ },
+ {
+  "id": 9,
+  "slug": "valid_palindrome",
+  "title": "Valid Palindrome",
+  "difficulty": "Easy",
+  "url": "https://leetcode.com/problems/valid-palindrome/",
+  "premium": false,
+  "topic": "02_two_pointers",
+  "topic_title": "Два указателя",
+  "path": "problems/02_two_pointers/valid_palindrome.py",
+  "statement": "Строка — палиндром, если после приведения к нижнему регистру и удаления всех\nсимволов, кроме букв и цифр, она читается одинаково в обе стороны.\nВерните True, если s — палиндром.\n\n    s = \"A man, a plan, a canal: Panama\"  ->  True\n    s = \"race a car\"                      ->  False\n    s = \" \"                               ->  True\n\nОжидается O(1) доп. памяти.",
+  "hints": [
+   "Можно отфильтровать строку и сравнить с развёрнутой, но это O(n) памяти.",
+   "Два указателя с концов: пропускайте не-alnum символы (str.isalnum), сравнивайте .lower()."
+  ]
+ },
+ {
+  "id": 10,
+  "slug": "three_sum",
+  "title": "3Sum",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/3sum/",
+  "premium": false,
+  "topic": "02_two_pointers",
+  "topic_title": "Два указателя",
+  "path": "problems/02_two_pointers/three_sum.py",
+  "statement": "Дан массив nums. Верните все уникальные тройки [a, b, c] из элементов с разными\nиндексами, такие что a + b + c == 0. Повторяющихся троек в ответе быть не должно.\nПорядок троек и чисел внутри тройки не важен.\n\n    nums = [-1, 0, 1, 2, -1, -4]  ->  [[-1, -1, 2], [-1, 0, 1]]\n    nums = [0, 0, 0, 0]           ->  [[0, 0, 0]]\n\nОжидается O(n²).",
+  "hints": [
+   "Отсортируйте массив. Зафиксировав первый элемент, задача сводится к Two Sum на отсортированном массиве.",
+   "Для каждого i — два указателя l = i+1, r = n-1. Пропускайте одинаковые nums[i] и после находки сдвигайте l через дубликаты."
+  ]
+ },
+ {
+  "id": 11,
+  "slug": "container_with_most_water",
+  "title": "Container With Most Water",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/container-with-most-water/",
+  "premium": false,
+  "topic": "02_two_pointers",
+  "topic_title": "Два указателя",
+  "path": "problems/02_two_pointers/container_with_most_water.py",
+  "statement": "Дан массив height: height[i] — высота вертикальной линии в точке i.\nВыберите две линии, которые вместе с осью X образуют контейнер с наибольшим\nобъёмом воды, и верните этот объём: min(height[i], height[j]) * (j - i).\n\n    height = [1, 8, 6, 2, 5, 4, 8, 3, 7]  ->  49\n    height = [1, 1]                       ->  1\n\nОжидается O(n).",
+  "hints": [
+   "Начните с самых крайних линий — ширина максимальна. Какую из двух границ имеет смысл двигать?",
+   "Двигайте указатель с меньшей высотой: при сдвиге большей ширина уменьшится, а высота всё равно ограничена меньшей линией."
+  ]
+ },
+ {
+  "id": 12,
+  "slug": "best_time_to_buy_sell_stock",
+  "title": "Best Time to Buy and Sell Stock",
+  "difficulty": "Easy",
+  "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+  "premium": false,
+  "topic": "03_sliding_window",
+  "topic_title": "Скользящее окно",
+  "path": "problems/03_sliding_window/best_time_to_buy_sell_stock.py",
+  "statement": "prices[i] — цена акции в день i. Можно один раз купить и позже один раз продать.\nВерните максимальную прибыль (0, если заработать нельзя).\n\n    prices = [7, 1, 5, 3, 6, 4]  ->  5   (купить по 1, продать по 6)\n    prices = [7, 6, 4, 3, 1]     ->  0\n\nОжидается O(n).",
+  "hints": [
+   "Для каждого дня продажи лучшая покупка — минимум среди предыдущих дней.",
+   "Один проход: храните минимальную цену до текущего дня и обновляйте best = max(best, price - min_price)."
+  ]
+ },
+ {
+  "id": 13,
+  "slug": "longest_substring_without_repeating",
+  "title": "Longest Substring Without Repeating Characters",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+  "premium": false,
+  "topic": "03_sliding_window",
+  "topic_title": "Скользящее окно",
+  "path": "problems/03_sliding_window/longest_substring_without_repeating.py",
+  "statement": "Дана строка s. Верните длину самой длинной подстроки без повторяющихся символов.\n\n    s = \"abcabcbb\"  ->  3   (\"abc\")\n    s = \"bbbbb\"     ->  1\n    s = \"pwwkew\"    ->  3   (\"wke\"; \"pwke\" — не подстрока)\n\nОжидается O(n).",
+  "hints": [
+   "Окно [left, right] без повторов: расширяйте вправо, а при повторе сжимайте слева.",
+   "Храните последний индекс каждого символа; при повторе left = max(left, last[ch] + 1). max нужен, чтобы left не уехал назад (\"abba\")."
+  ]
+ },
+ {
+  "id": 14,
+  "slug": "longest_repeating_character_replacement",
+  "title": "Longest Repeating Character Replacement",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/longest-repeating-character-replacement/",
+  "premium": false,
+  "topic": "03_sliding_window",
+  "topic_title": "Скользящее окно",
+  "path": "problems/03_sliding_window/longest_repeating_character_replacement.py",
+  "statement": "Дана строка s из заглавных латинских букв и число k. Можно заменить не более k\nсимволов на любые другие. Верните длину самой длинной подстроки из одинаковых\nбукв, которую можно получить.\n\n    s = \"ABAB\", k = 2     ->  4\n    s = \"AABABBA\", k = 1  ->  4\n\nОжидается O(n).",
+  "hints": [
+   "Окно валидно, если (длина окна) - (частота самой частой буквы в окне) <= k.",
+   "Скользящее окно со счётчиками; храните max_freq — максимум частоты за всё время. Его не нужно уменьшать: ответ растёт только при росте max_freq."
+  ]
+ },
+ {
+  "id": 15,
+  "slug": "minimum_window_substring",
+  "title": "Minimum Window Substring",
+  "difficulty": "Hard",
+  "url": "https://leetcode.com/problems/minimum-window-substring/",
+  "premium": false,
+  "topic": "03_sliding_window",
+  "topic_title": "Скользящее окно",
+  "path": "problems/03_sliding_window/minimum_window_substring.py",
+  "statement": "Даны строки s и t. Верните минимальную подстроку s, которая содержит все символы t\n(с учётом повторов). Если такой нет — верните \"\". Ответ гарантированно единственный.\n\n    s = \"ADOBECODEBANC\", t = \"ABC\"  ->  \"BANC\"\n    s = \"a\", t = \"aa\"               ->  \"\"\n\nОжидается O(|s| + |t|).",
+  "hints": [
+   "Расширяйте окно вправо, пока оно не покроет t; затем сжимайте слева, пока покрытие сохраняется, и обновляйте ответ.",
+   "Счётчик need из t и число have «закрытых» символов (у которых в окне частота достигла нужной). Окно валидно, когда have == len(need)."
+  ]
+ },
+ {
+  "id": 16,
+  "slug": "valid_parentheses",
+  "title": "Valid Parentheses",
+  "difficulty": "Easy",
+  "url": "https://leetcode.com/problems/valid-parentheses/",
+  "premium": false,
+  "topic": "04_stack_binary_search",
+  "topic_title": "Стек и бинарный поиск",
+  "path": "problems/04_stack_binary_search/valid_parentheses.py",
+  "statement": "Строка s состоит из символов ()[]{}. Верните True, если скобки расставлены\nправильно: каждая открывающая закрыта скобкой того же типа и в правильном порядке.\n\n    s = \"()[]{}\"  ->  True\n    s = \"([)]\"    ->  False\n    s = \"{[]}\"    ->  True",
+  "hints": [
+   "Последняя открытая скобка должна закрыться первой — это LIFO.",
+   "Стек открывающих скобок и словарь пар {')': '(', ...}. На закрывающей — стек не пуст и вершина совпадает. В конце стек должен быть пуст."
+  ]
+ },
+ {
+  "id": 17,
+  "slug": "find_min_rotated",
+  "title": "Find Minimum in Rotated Sorted Array",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/",
+  "premium": false,
+  "topic": "04_stack_binary_search",
+  "topic_title": "Стек и бинарный поиск",
+  "path": "problems/04_stack_binary_search/find_min_rotated.py",
+  "statement": "Отсортированный по возрастанию массив из различных чисел циклически сдвинули\n(например, [0,1,2,4,5,6,7] -> [4,5,6,7,0,1,2]; сдвиг может быть и нулевым).\nНайдите минимальный элемент.\n\n    nums = [3, 4, 5, 1, 2]        ->  1\n    nums = [4, 5, 6, 7, 0, 1, 2]  ->  0\n    nums = [11, 13, 15, 17]       ->  11\n\nОжидается O(log n).",
+  "hints": [
+   "Сравните середину с правым краем: по результату понятно, в какой половине находится «излом».",
+   "Бинарный поиск: если nums[mid] > nums[hi], минимум справа (lo = mid + 1), иначе hi = mid. Ответ — nums[lo]."
+  ]
+ },
+ {
+  "id": 18,
+  "slug": "search_rotated",
+  "title": "Search in Rotated Sorted Array",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+  "premium": false,
+  "topic": "04_stack_binary_search",
+  "topic_title": "Стек и бинарный поиск",
+  "path": "problems/04_stack_binary_search/search_rotated.py",
+  "statement": "Отсортированный массив различных чисел циклически сдвинули.\nВерните индекс target в nums или -1, если его нет.\n\n    nums = [4, 5, 6, 7, 0, 1, 2], target = 0  ->  4\n    nums = [4, 5, 6, 7, 0, 1, 2], target = 3  ->  -1\n\nОжидается O(log n).",
+  "hints": [
+   "Одна из половин [lo, mid] или [mid, hi] всегда отсортирована. Как это использовать?",
+   "Если nums[lo] <= nums[mid] — левая половина отсортирована: проверьте, лежит ли target в [nums[lo], nums[mid]). Иначе отсортирована правая — аналогично."
+  ]
+ },
+ {
+  "id": 19,
+  "slug": "reverse_linked_list",
+  "title": "Reverse Linked List",
+  "difficulty": "Easy",
+  "url": "https://leetcode.com/problems/reverse-linked-list/",
+  "premium": false,
+  "topic": "05_linked_list",
+  "topic_title": "Связные списки",
+  "path": "problems/05_linked_list/reverse_linked_list.py",
+  "statement": "Дана голова односвязного списка. Разверните список и верните новую голову.\n\n    head = [1, 2, 3, 4, 5]  ->  [5, 4, 3, 2, 1]\n    head = []               ->  []\n\nПопробуйте итеративно и рекурсивно.",
+  "hints": [
+   "Идите по списку, разворачивая указатель next каждого узла. Что нужно запомнить, чтобы не потерять хвост?",
+   "Три переменные: prev = None, cur = head; в цикле nxt = cur.next; cur.next = prev; prev = cur; cur = nxt. Ответ — prev."
+  ]
+ },
+ {
+  "id": 20,
+  "slug": "linked_list_cycle",
+  "title": "Linked List Cycle",
+  "difficulty": "Easy",
+  "url": "https://leetcode.com/problems/linked-list-cycle/",
+  "premium": false,
+  "topic": "05_linked_list",
+  "topic_title": "Связные списки",
+  "path": "problems/05_linked_list/linked_list_cycle.py",
+  "statement": "Дана голова связного списка. Верните True, если в списке есть цикл\n(по указателям next можно вернуться в уже пройденный узел).\n\n    [3, 2, 0, -4], хвост указывает на узел с индексом 1  ->  True\n    [1], без цикла                                      ->  False\n\nОжидается O(1) памяти.",
+  "hints": [
+   "С set посещённых узлов — O(n) памяти. Как обойтись без него?",
+   "Алгоритм Флойда: slow ходит на 1, fast на 2. Если цикл есть — они встретятся; если fast дошёл до None — цикла нет."
+  ]
+ },
+ {
+  "id": 21,
+  "slug": "merge_two_sorted_lists",
+  "title": "Merge Two Sorted Lists",
+  "difficulty": "Easy",
+  "url": "https://leetcode.com/problems/merge-two-sorted-lists/",
+  "premium": false,
+  "topic": "05_linked_list",
+  "topic_title": "Связные списки",
+  "path": "problems/05_linked_list/merge_two_sorted_lists.py",
+  "statement": "Даны головы двух отсортированных списков. Слейте их в один отсортированный\nсписок (переиспользуя узлы) и верните его голову.\n\n    list1 = [1, 2, 4], list2 = [1, 3, 4]  ->  [1, 1, 2, 3, 4, 4]\n    list1 = [], list2 = [0]               ->  [0]",
+  "hints": [
+   "На каждом шаге берите меньшую из двух голов.",
+   "Фиктивный узел dummy и указатель tail избавляют от особого случая для головы; в конце прицепите остаток непустого списка."
+  ]
+ },
+ {
+  "id": 22,
+  "slug": "merge_k_sorted_lists",
+  "title": "Merge k Sorted Lists",
+  "difficulty": "Hard",
+  "url": "https://leetcode.com/problems/merge-k-sorted-lists/",
+  "premium": false,
+  "topic": "05_linked_list",
+  "topic_title": "Связные списки",
+  "path": "problems/05_linked_list/merge_k_sorted_lists.py",
+  "statement": "Дан массив из k отсортированных связных списков. Слейте их в один\nотсортированный список и верните его голову.\n\n    lists = [[1, 4, 5], [1, 3, 4], [2, 6]]  ->  [1, 1, 2, 3, 4, 4, 5, 6]\n    lists = []                              ->  []\n    lists = [[]]                            ->  []\n\nОжидается O(N log k), N — общее число узлов.",
+  "hints": [
+   "Последовательное слияние по одному — O(N·k). Нужно быстро находить минимум среди k голов.",
+   "Куча (heapq) из (val, i, node) — индекс i разрешает ничьи, т.к. узлы не сравниваются. Альтернатива — попарное слияние «турниром»."
+  ]
+ },
+ {
+  "id": 23,
+  "slug": "remove_nth_from_end",
+  "title": "Remove Nth Node From End of List",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/",
+  "premium": false,
+  "topic": "05_linked_list",
+  "topic_title": "Связные списки",
+  "path": "problems/05_linked_list/remove_nth_from_end.py",
+  "statement": "Дана голова списка и число n. Удалите n-й с конца узел и верните голову.\nГарантируется 1 <= n <= длина списка.\n\n    head = [1, 2, 3, 4, 5], n = 2  ->  [1, 2, 3, 5]\n    head = [1], n = 1              ->  []\n\nПопробуйте за один проход.",
+  "hints": [
+   "Если один указатель опережает другой ровно на n узлов, то когда первый дойдёт до конца, второй окажется где нужно.",
+   "dummy -> head; fast делает n+1 шаг от dummy, затем оба идут до fast == None; slow.next = slow.next.next. dummy решает случай удаления головы."
+  ]
+ },
+ {
+  "id": 24,
+  "slug": "reorder_list",
+  "title": "Reorder List",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/reorder-list/",
+  "premium": false,
+  "topic": "05_linked_list",
+  "topic_title": "Связные списки",
+  "path": "problems/05_linked_list/reorder_list.py",
+  "statement": "Дан список L0 -> L1 -> ... -> Ln. Переставьте узлы на месте в порядке\nL0 -> Ln -> L1 -> Ln-1 -> L2 -> ...  Функция ничего не возвращает,\nменять значения узлов нельзя — только указатели.\n\n    head = [1, 2, 3, 4]     ->  [1, 4, 2, 3]\n    head = [1, 2, 3, 4, 5]  ->  [1, 5, 2, 4, 3]\n\nОжидается O(1) доп. памяти.",
+  "hints": [
+   "Задача раскладывается на три известные: найти середину, развернуть вторую половину, слить две половины поочерёдно.",
+   "slow/fast для середины; разорвать список после slow; развернуть slow.next; затем чередовать узлы первой и развёрнутой второй половины."
+  ]
+ },
+ {
+  "id": 25,
+  "slug": "invert_binary_tree",
+  "title": "Invert Binary Tree",
+  "difficulty": "Easy",
+  "url": "https://leetcode.com/problems/invert-binary-tree/",
+  "premium": false,
+  "topic": "06_trees",
+  "topic_title": "Деревья",
+  "path": "problems/06_trees/invert_binary_tree.py",
+  "statement": "Дан корень бинарного дерева. Отразите дерево зеркально (у каждого узла поменяйте\nлевого и правого ребёнка местами) и верните корень.\n\n    root = [4, 2, 7, 1, 3, 6, 9]  ->  [4, 7, 2, 9, 6, 3, 1]\n    root = [2, 1, 3]              ->  [2, 3, 1]\n\nДерево в примерах записано как на LeetCode: обход по уровням, None — пустой ребёнок.",
+  "hints": [
+   "Отразить дерево = поменять детей корня и отразить каждое из поддеревьев.",
+   "Рекурсия: root.left, root.right = invert(root.right), invert(root.left). Или BFS/стек с обменом детей у каждого узла."
+  ]
+ },
+ {
+  "id": 26,
+  "slug": "max_depth_binary_tree",
+  "title": "Maximum Depth of Binary Tree",
+  "difficulty": "Easy",
+  "url": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
+  "premium": false,
+  "topic": "06_trees",
+  "topic_title": "Деревья",
+  "path": "problems/06_trees/max_depth_binary_tree.py",
+  "statement": "Дан корень бинарного дерева. Верните его максимальную глубину — число узлов\nна самом длинном пути от корня до листа.\n\n    root = [3, 9, 20, None, None, 15, 7]  ->  3\n    root = [1, None, 2]                   ->  2\n\nДерево в примерах записано как на LeetCode: обход по уровням, None — пустой ребёнок.",
+  "hints": [
+   "Глубина дерева выражается через глубины поддеревьев.",
+   "depth(root) = 0 для None, иначе 1 + max(depth(left), depth(right)). Итеративно — BFS, считая уровни."
+  ]
+ },
+ {
+  "id": 27,
+  "slug": "same_tree",
+  "title": "Same Tree",
+  "difficulty": "Easy",
+  "url": "https://leetcode.com/problems/same-tree/",
+  "premium": false,
+  "topic": "06_trees",
+  "topic_title": "Деревья",
+  "path": "problems/06_trees/same_tree.py",
+  "statement": "Даны корни двух бинарных деревьев p и q. Верните True, если деревья одинаковы:\nсовпадает структура и значения во всех узлах.\n\n    p = [1, 2, 3], q = [1, 2, 3]     ->  True\n    p = [1, 2],    q = [1, None, 2]  ->  False\n\nДерево в примерах записано как на LeetCode: обход по уровням, None — пустой ребёнок.",
+  "hints": [
+   "Два дерева равны, если равны корни и попарно равны поддеревья.",
+   "Рекурсия: оба None -> True; один None или значения разные -> False; иначе same(p.left, q.left) and same(p.right, q.right)."
+  ]
+ },
+ {
+  "id": 28,
+  "slug": "subtree_of_another_tree",
+  "title": "Subtree of Another Tree",
+  "difficulty": "Easy",
+  "url": "https://leetcode.com/problems/subtree-of-another-tree/",
+  "premium": false,
+  "topic": "06_trees",
+  "topic_title": "Деревья",
+  "path": "problems/06_trees/subtree_of_another_tree.py",
+  "statement": "Даны корни деревьев root и sub_root. Верните True, если в root есть узел, поддерево\nкоторого (узел и все его потомки) полностью совпадает с sub_root.\n\n    root = [3, 4, 5, 1, 2], sub_root = [4, 1, 2]  ->  True\n    root = [3, 4, 5, 1, 2, None, None, None, None, 0], sub_root = [4, 1, 2]  ->  False\n\nДерево в примерах записано как на LeetCode: обход по уровням, None — пустой ребёнок.",
+  "hints": [
+   "Для каждого узла root проверьте, совпадает ли его поддерево с sub_root (см. Same Tree).",
+   "is_subtree(r, s) = same(r, s) or is_subtree(r.left, s) or is_subtree(r.right, s) — O(n·m). Сериализация в строку тоже работает, но маркируйте границы значений (\",12\" vs \",2\") и None."
+  ]
+ },
+ {
+  "id": 29,
+  "slug": "lca_of_bst",
+  "title": "Lowest Common Ancestor of a Binary Search Tree",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/",
+  "premium": false,
+  "topic": "06_trees",
+  "topic_title": "Деревья",
+  "path": "problems/06_trees/lca_of_bst.py",
+  "statement": "Дано бинарное дерево поиска (BST) и два его узла p и q. Верните их наименьшего\nобщего предка — самый глубокий узел, у которого оба p и q в поддереве\n(узел считается потомком самого себя).\n\n    root = [6, 2, 8, 0, 4, 7, 9, None, None, 3, 5], p = 2, q = 8  ->  6\n    root = [6, 2, 8, 0, 4, 7, 9, None, None, 3, 5], p = 2, q = 4  ->  2\n\np и q передаются как узлы дерева (TreeNode), вернуть тоже нужно узел.\n\nДерево в примерах записано как на LeetCode: обход по уровням, None — пустой ребёнок.",
+  "hints": [
+   "Используйте свойство BST: по значениям p и q сразу видно, в каком поддереве они лежат.",
+   "Идите от корня: если оба значения меньше node.val — налево, оба больше — направо, иначе (разошлись или совпали) текущий узел и есть ответ."
+  ]
+ },
+ {
+  "id": 30,
+  "slug": "level_order_traversal",
+  "title": "Binary Tree Level Order Traversal",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/binary-tree-level-order-traversal/",
+  "premium": false,
+  "topic": "06_trees",
+  "topic_title": "Деревья",
+  "path": "problems/06_trees/level_order_traversal.py",
+  "statement": "Дан корень бинарного дерева. Верните значения узлов по уровням:\nслева направо, уровень за уровнем.\n\n    root = [3, 9, 20, None, None, 15, 7]  ->  [[3], [9, 20], [15, 7]]\n    root = []                             ->  []\n\nДерево в примерах записано как на LeetCode: обход по уровням, None — пустой ребёнок.",
+  "hints": [
+   "Обход в ширину (BFS) очередью естественно идёт по уровням.",
+   "deque; в цикле фиксируйте размер очереди = число узлов текущего уровня, вынимайте ровно столько, добавляя их детей."
+  ]
+ },
+ {
+  "id": 31,
+  "slug": "validate_bst",
+  "title": "Validate Binary Search Tree",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/validate-binary-search-tree/",
+  "premium": false,
+  "topic": "06_trees",
+  "topic_title": "Деревья",
+  "path": "problems/06_trees/validate_bst.py",
+  "statement": "Дан корень бинарного дерева. Верните True, если это корректное дерево поиска:\nвсе значения в левом поддереве строго меньше узла, в правом — строго больше,\nи оба поддерева тоже BST.\n\n    root = [2, 1, 3]                       ->  True\n    root = [5, 1, 4, None, None, 3, 6]     ->  False\n    root = [5, 4, 6, None, None, 3, 7]     ->  False  (3 < 5, но в правом поддереве)\n\nДерево в примерах записано как на LeetCode: обход по уровням, None — пустой ребёнок.",
+  "hints": [
+   "Сравнивать узел только с детьми недостаточно — ограничение идёт от всех предков.",
+   "DFS с границами (lo, hi): узел должен быть в (lo, hi), налево передаём (lo, val), направо (val, hi). Или: inorder-обход BST строго возрастает."
+  ]
+ },
+ {
+  "id": 32,
+  "slug": "kth_smallest_in_bst",
+  "title": "Kth Smallest Element in a BST",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/",
+  "premium": false,
+  "topic": "06_trees",
+  "topic_title": "Деревья",
+  "path": "problems/06_trees/kth_smallest_in_bst.py",
+  "statement": "Дан корень BST и число k. Верните k-е по возрастанию значение (k с единицы).\n\n    root = [3, 1, 4, None, 2], k = 1                 ->  1\n    root = [5, 3, 6, 2, 4, None, None, 1], k = 3     ->  3\n\nДерево в примерах записано как на LeetCode: обход по уровням, None — пустой ребёнок.",
+  "hints": [
+   "В каком обходе BST значения идут по возрастанию?",
+   "Итеративный inorder со стеком: спускайтесь влево, вынимайте узел, уменьшайте k; при k == 0 — ответ. Останавливаемся рано, O(h + k)."
+  ]
+ },
+ {
+  "id": 33,
+  "slug": "construct_from_preorder_inorder",
+  "title": "Construct Binary Tree from Preorder and Inorder Traversal",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/",
+  "premium": false,
+  "topic": "06_trees",
+  "topic_title": "Деревья",
+  "path": "problems/06_trees/construct_from_preorder_inorder.py",
+  "statement": "Даны массивы preorder и inorder — прямой и симметричный обходы бинарного дерева\nс различными значениями. Восстановите дерево и верните его корень.\n\n    preorder = [3, 9, 20, 15, 7], inorder = [9, 3, 15, 20, 7]  ->  [3, 9, 20, None, None, 15, 7]\n    preorder = [-1], inorder = [-1]                           ->  [-1]\n\nДерево в примерах записано как на LeetCode: обход по уровням, None — пустой ребёнок.",
+  "hints": [
+   "preorder[0] — корень. Где он в inorder, и что лежит слева и справа от него?",
+   "Словарь {значение: индекс в inorder} и рекурсия по границам inorder (lo, hi), беря корни из preorder по очереди через общий указатель. O(n)."
+  ]
+ },
+ {
+  "id": 34,
+  "slug": "max_path_sum",
+  "title": "Binary Tree Maximum Path Sum",
+  "difficulty": "Hard",
+  "url": "https://leetcode.com/problems/binary-tree-maximum-path-sum/",
+  "premium": false,
+  "topic": "06_trees",
+  "topic_title": "Деревья",
+  "path": "problems/06_trees/max_path_sum.py",
+  "statement": "Путь в дереве — последовательность узлов, где соседние соединены ребром; каждый узел\nвстречается не более раза, путь не обязан проходить через корень и содержит хотя бы\nодин узел. Верните максимальную сумму значений по всем путям.\n\n    root = [1, 2, 3]                          ->  6\n    root = [-10, 9, 20, None, None, 15, 7]    ->  42  (15 -> 20 -> 7)\n    root = [-3]                               ->  -3\n\nДерево в примерах записано как на LeetCode: обход по уровням, None — пустой ребёнок.",
+  "hints": [
+   "Для каждого узла посчитайте лучший путь, «проходящий через него и уходящий вниз»; ответ — путь с изгибом в каком-то узле.",
+   "dfs(node) возвращает node.val + max(0, dfs(left), dfs(right)) — лучшую ветку вниз; глобально обновляйте best = max(best, node.val + max(0, L) + max(0, R))."
+  ]
+ },
+ {
+  "id": 35,
+  "slug": "serialize_deserialize_tree",
+  "title": "Serialize and Deserialize Binary Tree",
+  "difficulty": "Hard",
+  "url": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/",
+  "premium": false,
+  "topic": "06_trees",
+  "topic_title": "Деревья",
+  "path": "problems/06_trees/serialize_deserialize_tree.py",
+  "statement": "Реализуйте класс Codec:\n  serialize(root) — превращает бинарное дерево в строку;\n  deserialize(data) — восстанавливает дерево из строки.\nФормат строки — на ваш выбор. deserialize вызывается на другом экземпляре Codec.\nЗначения могут быть отрицательными и повторяться.\n\n    deserialize(serialize([1, 2, 3, None, None, 4, 5]))  ->  [1, 2, 3, None, None, 4, 5]\n\nДерево в примерах записано как на LeetCode: обход по уровням, None — пустой ребёнок.",
+  "hints": [
+   "Одного обхода без маркеров пустых детей недостаточно. А если записывать и None?",
+   "Preorder с маркером '#' для None через запятую: '1,2,#,#,3,4,#,#,5,#,#'. deserialize — рекурсия по итератору токенов."
+  ]
+ },
+ {
+  "id": 36,
+  "slug": "implement_trie",
+  "title": "Implement Trie (Prefix Tree)",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/implement-trie-prefix-tree/",
+  "premium": false,
+  "topic": "07_tries_heap",
+  "topic_title": "Префиксные деревья и кучи",
+  "path": "problems/07_tries_heap/implement_trie.py",
+  "statement": "Реализуйте префиксное дерево (trie):\n  insert(word)          — добавить слово;\n  search(word)          — True, если слово было добавлено целиком;\n  starts_with(prefix)   — True, если есть добавленное слово с таким префиксом.\nСлова из строчных латинских букв.\n\n    insert(\"apple\"); search(\"apple\") -> True; search(\"app\") -> False\n    starts_with(\"app\") -> True; insert(\"app\"); search(\"app\") -> True",
+  "hints": [
+   "Каждый узел — словарь «буква -> ребёнок» плюс флаг «здесь кончается слово».",
+   "insert: идём по буквам, создавая узлы, в конце end = True. search и starts_with — общий спуск по префиксу; search дополнительно проверяет флаг end."
+  ]
+ },
+ {
+  "id": 37,
+  "slug": "add_and_search_word",
+  "title": "Design Add and Search Words Data Structure",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/design-add-and-search-words-data-structure/",
+  "premium": false,
+  "topic": "07_tries_heap",
+  "topic_title": "Префиксные деревья и кучи",
+  "path": "problems/07_tries_heap/add_and_search_word.py",
+  "statement": "Реализуйте класс WordDictionary:\n  add_word(word) — добавить слово;\n  search(word)   — True, если есть добавленное слово, совпадающее с word;\n                   символ '.' в word совпадает с любой буквой.\n\n    add_word(\"bad\"); add_word(\"dad\"); add_word(\"mad\")\n    search(\"pad\") -> False; search(\"bad\") -> True; search(\".ad\") -> True; search(\"b..\") -> True",
+  "hints": [
+   "Храните слова в trie. Что делать с точкой?",
+   "search — DFS по trie: на обычной букве идём в одного ребёнка, на '.' пробуем всех детей. В конце проверяем флаг конца слова."
+  ]
+ },
+ {
+  "id": 38,
+  "slug": "word_search_ii",
+  "title": "Word Search II",
+  "difficulty": "Hard",
+  "url": "https://leetcode.com/problems/word-search-ii/",
+  "premium": false,
+  "topic": "07_tries_heap",
+  "topic_title": "Префиксные деревья и кучи",
+  "path": "problems/07_tries_heap/word_search_ii.py",
+  "statement": "Дана доска board (m x n) из букв и список слов words. Верните все слова из words,\nкоторые можно составить по доске: соседние буквы слова — соседние по горизонтали\nили вертикали клетки, одну клетку в слове использовать дважды нельзя.\nКаждое найденное слово — один раз, порядок не важен.\n\n    board = [[\"o\",\"a\",\"a\",\"n\"],\n             [\"e\",\"t\",\"a\",\"e\"],\n             [\"i\",\"h\",\"k\",\"r\"],\n             [\"i\",\"f\",\"l\",\"v\"]],  words = [\"oath\", \"pea\", \"eat\", \"rain\"]  ->  [\"eat\", \"oath\"]",
+  "hints": [
+   "Запускать Word Search отдельно для каждого слова дорого. Как искать все слова за один обход?",
+   "Постройте trie из words и делайте DFS от каждой клетки, спускаясь по trie; найденное слово записывайте и удаляйте из trie (чтобы не дублировать и отсекать ветки)."
+  ]
+ },
+ {
+  "id": 39,
+  "slug": "find_median_from_stream",
+  "title": "Find Median from Data Stream",
+  "difficulty": "Hard",
+  "url": "https://leetcode.com/problems/find-median-from-data-stream/",
+  "premium": false,
+  "topic": "07_tries_heap",
+  "topic_title": "Префиксные деревья и кучи",
+  "path": "problems/07_tries_heap/find_median_from_stream.py",
+  "statement": "Реализуйте класс MedianFinder:\n  add_num(num)   — добавить число из потока;\n  find_median()  — медиана всех добавленных чисел (для чётного количества —\n                   среднее двух средних, float).\n\n    add_num(1); add_num(2); find_median() -> 1.5; add_num(3); find_median() -> 2.0\n\nОжидается O(log n) на add_num и O(1) на find_median.",
+  "hints": [
+   "Поддерживайте две половины: меньшую и большую. Медиана определяется их «границей».",
+   "Max-куча для меньшей половины (heapq с отрицательными числами) и min-куча для большей; размеры отличаются не больше чем на 1. Медиана — вершина(ы) куч."
+  ]
+ },
+ {
+  "id": 40,
+  "slug": "combination_sum",
+  "title": "Combination Sum",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/combination-sum/",
+  "premium": false,
+  "topic": "08_backtracking",
+  "topic_title": "Перебор с возвратом",
+  "path": "problems/08_backtracking/combination_sum.py",
+  "statement": "Дан массив различных положительных чисел candidates и число target. Верните все\nуникальные комбинации чисел из candidates с суммой target. Одно число можно брать\nсколько угодно раз. Комбинации, отличающиеся только порядком, считаются одинаковыми.\nПорядок комбинаций и чисел внутри не важен.\n\n    candidates = [2, 3, 6, 7], target = 7  ->  [[2, 2, 3], [7]]\n    candidates = [2, 3, 5], target = 8     ->  [[2, 2, 2, 2], [2, 3, 3], [3, 5]]\n    candidates = [2], target = 1           ->  []",
+  "hints": [
+   "Чтобы не получать перестановки одной комбинации, выбирайте числа в неубывающем порядке индексов.",
+   "backtrack(start, remaining, path): для i от start — добавить candidates[i], рекурсия с тем же i (можно повторять), убрать. Сортировка позволяет обрывать цикл, когда число > remaining."
+  ]
+ },
+ {
+  "id": 41,
+  "slug": "word_search",
+  "title": "Word Search",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/word-search/",
+  "premium": false,
+  "topic": "08_backtracking",
+  "topic_title": "Перебор с возвратом",
+  "path": "problems/08_backtracking/word_search.py",
+  "statement": "Дана доска board (m x n) из букв и слово word. Верните True, если слово можно\nсоставить из последовательно соседних (по горизонтали или вертикали) клеток;\nодну клетку нельзя использовать дважды.\n\n    board = [[\"A\",\"B\",\"C\",\"E\"],\n             [\"S\",\"F\",\"C\",\"S\"],\n             [\"A\",\"D\",\"E\",\"E\"]]\n    word = \"ABCCED\" -> True;  word = \"SEE\" -> True;  word = \"ABCB\" -> False",
+  "hints": [
+   "Перебор: запустите поиск из каждой клетки, совпадающей с первой буквой.",
+   "DFS(r, c, i): проверка границ и board[r][c] == word[i]; пометить клетку (например, '#'), рекурсия в 4 соседа с i + 1, затем восстановить букву."
+  ]
+ },
+ {
+  "id": 42,
+  "slug": "number_of_islands",
+  "title": "Number of Islands",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/number-of-islands/",
+  "premium": false,
+  "topic": "09_graphs",
+  "topic_title": "Графы",
+  "path": "problems/09_graphs/number_of_islands.py",
+  "statement": "Дана карта grid из строк \"1\" (земля) и \"0\" (вода). Верните число островов —\nгрупп земли, связанных по горизонтали или вертикали (диагональ не считается).\n\n    grid = [[\"1\",\"1\",\"0\",\"0\",\"0\"],\n            [\"1\",\"1\",\"0\",\"0\",\"0\"],\n            [\"0\",\"0\",\"1\",\"0\",\"0\"],\n            [\"0\",\"0\",\"0\",\"1\",\"1\"]]  ->  3",
+  "hints": [
+   "Каждый ещё не посещённый кусок земли — начало нового острова. Как отметить весь остров разом?",
+   "Проходите по клеткам; на '1' увеличьте счётчик и залейте остров DFS/BFS, превращая клетки в '0' (или храните visited)."
+  ]
+ },
+ {
+  "id": 43,
+  "slug": "clone_graph",
+  "title": "Clone Graph",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/clone-graph/",
+  "premium": false,
+  "topic": "09_graphs",
+  "topic_title": "Графы",
+  "path": "problems/09_graphs/clone_graph.py",
+  "statement": "Дана ссылка на вершину связного неориентированного графа (класс Node: val и\nсписок neighbors). Верните глубокую копию графа — новые объекты Node с теми же\nзначениями и связями. Вершины пронумерованы 1..n, передаётся вершина 1.\n\n    adj = [[2, 4], [1, 3], [2, 4], [1, 3]]  ->  копия того же графа\n    adj = [[]]  ->  одна вершина без соседей;   adj = []  ->  None\n\n(adj[i] — список соседей вершины i + 1.)",
+  "hints": [
+   "Нужно соответствие «оригинал -> копия», иначе на циклах получится бесконечная рекурсия или дубли вершин.",
+   "DFS/BFS со словарём old -> new: при первом посещении создайте копию, затем заполните neighbors копиями соседей (создавая их при необходимости)."
+  ]
+ },
+ {
+  "id": 44,
+  "slug": "pacific_atlantic",
+  "title": "Pacific Atlantic Water Flow",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/pacific-atlantic-water-flow/",
+  "premium": false,
+  "topic": "09_graphs",
+  "topic_title": "Графы",
+  "path": "problems/09_graphs/pacific_atlantic.py",
+  "statement": "Дана матрица высот heights (m x n). Тихий океан касается верхнего и левого краёв,\nАтлантический — нижнего и правого. Вода течёт из клетки в соседнюю (4 направления),\nесли высота соседа не больше текущей. Верните координаты [r, c] всех клеток, из\nкоторых вода может попасть в оба океана (порядок не важен).\n\n    heights = [[1, 2, 2, 3, 5],\n               [3, 2, 3, 4, 4],\n               [2, 4, 5, 3, 1],\n               [6, 7, 1, 4, 5],\n               [5, 1, 1, 2, 4]]\n    ->  [[0, 4], [1, 3], [1, 4], [2, 2], [3, 0], [3, 1], [4, 0]]",
+  "hints": [
+   "Запускать поиск из каждой клетки дорого. Попробуйте думать в обратную сторону — от океана вверх.",
+   "Два обхода (DFS/BFS) от краёв: из клеток Тихого и из клеток Атлантического, переходя к соседям с высотой >= текущей. Ответ — пересечение двух множеств."
+  ]
+ },
+ {
+  "id": 45,
+  "slug": "course_schedule",
+  "title": "Course Schedule",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/course-schedule/",
+  "premium": false,
+  "topic": "09_graphs",
+  "topic_title": "Графы",
+  "path": "problems/09_graphs/course_schedule.py",
+  "statement": "Есть num_courses курсов (0..n-1). prerequisites[i] = [a, b] означает, что перед\nкурсом a нужно пройти курс b. Верните True, если можно пройти все курсы.\n\n    num_courses = 2, prerequisites = [[1, 0]]          ->  True\n    num_courses = 2, prerequisites = [[1, 0], [0, 1]]  ->  False\n\nОжидается O(V + E).",
+  "hints": [
+   "Курсы и зависимости — ориентированный граф. Когда пройти все курсы невозможно?",
+   "Нужно проверить граф на цикл: алгоритм Кана (очередь вершин с нулевой входящей степенью, считать обработанные) или DFS с тремя цветами (белый/серый/чёрный)."
+  ]
+ },
+ {
+  "id": 46,
+  "slug": "graph_valid_tree",
+  "title": "Graph Valid Tree",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/graph-valid-tree/",
+  "premium": true,
+  "topic": "09_graphs",
+  "topic_title": "Графы",
+  "path": "problems/09_graphs/graph_valid_tree.py",
+  "statement": "Дано n вершин (0..n-1) и список неориентированных рёбер edges.\nВерните True, если эти рёбра образуют дерево (связный граф без циклов).\n\n    n = 5, edges = [[0, 1], [0, 2], [0, 3], [1, 4]]          ->  True\n    n = 5, edges = [[0, 1], [1, 2], [2, 3], [1, 3], [1, 4]]  ->  False",
+  "hints": [
+   "Дерево на n вершинах — это ровно n - 1 ребро плюс связность (или плюс отсутствие циклов).",
+   "Проверьте len(edges) == n - 1, затем Union-Find: если ребро соединяет вершины одного множества — цикл. Или BFS от 0 и проверка, что посещены все n вершин."
+  ]
+ },
+ {
+  "id": 47,
+  "slug": "connected_components",
+  "title": "Number of Connected Components in an Undirected Graph",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/",
+  "premium": true,
+  "topic": "09_graphs",
+  "topic_title": "Графы",
+  "path": "problems/09_graphs/connected_components.py",
+  "statement": "Дано n вершин (0..n-1) и список неориентированных рёбер edges.\nВерните число компонент связности.\n\n    n = 5, edges = [[0, 1], [1, 2], [3, 4]]          ->  2\n    n = 5, edges = [[0, 1], [1, 2], [2, 3], [3, 4]]  ->  1",
+  "hints": [
+   "Каждая вершина изначально — своя компонента. Что делает ребро?",
+   "Union-Find: начните с n компонент и уменьшайте счётчик при каждом успешном объединении. Альтернатива — считать запуски DFS из непосещённых вершин."
+  ]
+ },
+ {
+  "id": 48,
+  "slug": "alien_dictionary",
+  "title": "Alien Dictionary",
+  "difficulty": "Hard",
+  "url": "https://leetcode.com/problems/alien-dictionary/",
+  "premium": true,
+  "topic": "09_graphs",
+  "topic_title": "Графы",
+  "path": "problems/09_graphs/alien_dictionary.py",
+  "statement": "Инопланетный язык использует латинские буквы в неизвестном порядке. Дан список слов\nwords, отсортированный по правилам этого языка. Верните строку из всех различных букв,\nвстречающихся в words, в порядке, согласованном с сортировкой. Если порядок\nпротиворечив — верните \"\". Если подходит несколько ответов — любой.\n\n    words = [\"wrt\", \"wrf\", \"er\", \"ett\", \"rftt\"]  ->  \"wertf\"\n    words = [\"z\", \"x\", \"z\"]                      ->  \"\"\n    words = [\"abc\", \"ab\"]                        ->  \"\"   (префикс не может идти после слова)",
+  "hints": [
+   "Сравните соседние слова: первая различающаяся буква даёт ребро «a раньше b». Дальше — какая известная задача на графах?",
+   "Топологическая сортировка (Кан) по всем буквам. Если отсортировали не все буквы — цикл, ответ \"\". Особый случай: слово длиннее следующего и следующее — его префикс -> \"\"."
+  ]
+ },
+ {
+  "id": 49,
+  "slug": "climbing_stairs",
+  "title": "Climbing Stairs",
+  "difficulty": "Easy",
+  "url": "https://leetcode.com/problems/climbing-stairs/",
+  "premium": false,
+  "topic": "10_dp",
+  "topic_title": "Динамическое программирование",
+  "path": "problems/10_dp/climbing_stairs.py",
+  "statement": "Лестница из n ступенек, за один шаг можно подняться на 1 или 2 ступеньки.\nСколькими способами можно добраться до верха?\n\n    n = 2  ->  2   (1+1, 2)\n    n = 3  ->  3   (1+1+1, 1+2, 2+1)",
+  "hints": [
+   "На ступеньку n можно попасть только с n-1 или с n-2.",
+   "ways(n) = ways(n-1) + ways(n-2) — это числа Фибоначчи. Наивная рекурсия экспоненциальна: храните две последние величины, O(n) и O(1) памяти."
+  ]
+ },
+ {
+  "id": 50,
+  "slug": "house_robber",
+  "title": "House Robber",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/house-robber/",
+  "premium": false,
+  "topic": "10_dp",
+  "topic_title": "Динамическое программирование",
+  "path": "problems/10_dp/house_robber.py",
+  "statement": "nums[i] — сумма денег в доме i на улице. Нельзя грабить два соседних дома.\nВерните максимальную сумму, которую можно унести.\n\n    nums = [1, 2, 3, 1]     ->  4   (1 + 3)\n    nums = [2, 7, 9, 3, 1]  ->  12  (2 + 9 + 1)",
+  "hints": [
+   "Для каждого дома два варианта: грабить (тогда предыдущий нельзя) или пропустить.",
+   "dp[i] = max(dp[i-1], dp[i-2] + nums[i]); достаточно двух переменных."
+  ]
+ },
+ {
+  "id": 51,
+  "slug": "house_robber_ii",
+  "title": "House Robber II",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/house-robber-ii/",
+  "premium": false,
+  "topic": "10_dp",
+  "topic_title": "Динамическое программирование",
+  "path": "problems/10_dp/house_robber_ii.py",
+  "statement": "То же, что House Robber, но дома стоят по кругу: первый и последний — соседи.\nВерните максимальную сумму без ограбления двух соседних домов.\n\n    nums = [2, 3, 2]     ->  3\n    nums = [1, 2, 3, 1]  ->  4\n    nums = [1, 2, 3]     ->  3",
+  "hints": [
+   "Первый и последний дом одновременно взять нельзя. Значит, один из них точно не берём.",
+   "Ответ = max(rob(nums[1:]), rob(nums[:-1])) с линейным House Robber. Не забудьте случай одного дома."
+  ]
+ },
+ {
+  "id": 52,
+  "slug": "longest_palindromic_substring",
+  "title": "Longest Palindromic Substring",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/longest-palindromic-substring/",
+  "premium": false,
+  "topic": "10_dp",
+  "topic_title": "Динамическое программирование",
+  "path": "problems/10_dp/longest_palindromic_substring.py",
+  "statement": "Дана строка s. Верните самую длинную подстроку, являющуюся палиндромом.\nЕсли таких несколько — любую.\n\n    s = \"babad\"  ->  \"bab\"  (или \"aba\")\n    s = \"cbbd\"   ->  \"bb\"\n\nОжидается O(n²).",
+  "hints": [
+   "У каждого палиндрома есть центр — символ или промежуток между двумя символами.",
+   "Расширение от центра: для каждого из 2n-1 центров расширяйте l, r, пока s[l] == s[r]; запоминайте самый длинный."
+  ]
+ },
+ {
+  "id": 53,
+  "slug": "palindromic_substrings",
+  "title": "Palindromic Substrings",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/palindromic-substrings/",
+  "premium": false,
+  "topic": "10_dp",
+  "topic_title": "Динамическое программирование",
+  "path": "problems/10_dp/palindromic_substrings.py",
+  "statement": "Дана строка s. Верните количество её подстрок-палиндромов (подстроки в разных\nпозициях считаются разными, даже если совпадают).\n\n    s = \"abc\"  ->  3   (\"a\", \"b\", \"c\")\n    s = \"aaa\"  ->  6   (\"a\", \"a\", \"a\", \"aa\", \"aa\", \"aaa\")",
+  "hints": [
+   "Как и в Longest Palindromic Substring, перебирайте центры.",
+   "Для каждого из 2n-1 центров расширяйтесь, пока символы совпадают, и прибавляйте 1 за каждый успешный шаг. O(n²)."
+  ]
+ },
+ {
+  "id": 54,
+  "slug": "decode_ways",
+  "title": "Decode Ways",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/decode-ways/",
+  "premium": false,
+  "topic": "10_dp",
+  "topic_title": "Динамическое программирование",
+  "path": "problems/10_dp/decode_ways.py",
+  "statement": "Буквы кодируются числами: 'A' -> \"1\", 'B' -> \"2\", ..., 'Z' -> \"26\".\nДана строка цифр s. Верните число способов её декодировать.\nКод с ведущим нулём (\"06\") недопустим.\n\n    s = \"12\"   ->  2   (\"AB\", \"L\")\n    s = \"226\"  ->  3   (\"BZ\", \"VF\", \"BBF\")\n    s = \"06\"   ->  0",
+  "hints": [
+   "Последний шаг декодирования берёт либо одну цифру, либо две.",
+   "dp[i] = (s[i-1] != '0' ? dp[i-1] : 0) + (10 <= int(s[i-2:i]) <= 26 ? dp[i-2] : 0), dp[0] = 1. Хватит двух переменных."
+  ]
+ },
+ {
+  "id": 55,
+  "slug": "coin_change",
+  "title": "Coin Change",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/coin-change/",
+  "premium": false,
+  "topic": "10_dp",
+  "topic_title": "Динамическое программирование",
+  "path": "problems/10_dp/coin_change.py",
+  "statement": "Даны номиналы монет coins (каждой — сколько угодно) и сумма amount. Верните\nминимальное число монет, чтобы набрать amount, или -1, если это невозможно.\n\n    coins = [1, 2, 5], amount = 11  ->  3   (5 + 5 + 1)\n    coins = [2], amount = 3         ->  -1\n    coins = [1], amount = 0         ->  0",
+  "hints": [
+   "Жадный выбор крупных монет не всегда оптимален. Подумайте об ответе для всех сумм от 0 до amount.",
+   "dp[x] = 1 + min(dp[x - c]) по монетам c <= x; dp[0] = 0; недостижимое — бесконечность. O(amount · len(coins))."
+  ]
+ },
+ {
+  "id": 56,
+  "slug": "max_product_subarray",
+  "title": "Maximum Product Subarray",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/maximum-product-subarray/",
+  "premium": false,
+  "topic": "10_dp",
+  "topic_title": "Динамическое программирование",
+  "path": "problems/10_dp/max_product_subarray.py",
+  "statement": "Дан массив nums. Найдите непустой подмассив (непрерывный) с наибольшим\nпроизведением и верните это произведение.\n\n    nums = [2, 3, -2, 4]  ->  6\n    nums = [-2, 0, -1]    ->  0\n    nums = [-2, 3, -4]    ->  24",
+  "hints": [
+   "Отрицательное число превращает минимальное произведение в максимальное. Что ещё стоит хранить, кроме максимума?",
+   "Храните и max, и min произведения подмассивов, кончающихся в i: новые = max/min(x, x*old_max, x*old_min). Ответ — максимум из max по всем i."
+  ]
+ },
+ {
+  "id": 57,
+  "slug": "word_break",
+  "title": "Word Break",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/word-break/",
+  "premium": false,
+  "topic": "10_dp",
+  "topic_title": "Динамическое программирование",
+  "path": "problems/10_dp/word_break.py",
+  "statement": "Дана строка s и словарь word_dict. Верните True, если s можно разбить на\nпоследовательность слов из словаря (слова можно использовать повторно).\n\n    s = \"leetcode\", word_dict = [\"leet\", \"code\"]  ->  True\n    s = \"catsandog\", word_dict = [\"cats\", \"dog\", \"sand\", \"and\", \"cat\"]  ->  False",
+  "hints": [
+   "Наивный перебор разбиений экспоненциален: одни и те же суффиксы проверяются много раз.",
+   "dp[i] = True, если префикс s[:i] разбивается: dp[i] = any(dp[j] and s[j:i] in words). Ограничьте j длиной самого длинного слова. Словарь — в set."
+  ]
+ },
+ {
+  "id": 58,
+  "slug": "longest_increasing_subsequence",
+  "title": "Longest Increasing Subsequence",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/longest-increasing-subsequence/",
+  "premium": false,
+  "topic": "10_dp",
+  "topic_title": "Динамическое программирование",
+  "path": "problems/10_dp/longest_increasing_subsequence.py",
+  "statement": "Дан массив nums. Верните длину самой длинной строго возрастающей\nподпоследовательности (элементы не обязательно подряд).\n\n    nums = [10, 9, 2, 5, 3, 7, 101, 18]  ->  4   ([2, 3, 7, 101])\n    nums = [7, 7, 7, 7]                  ->  1\n\nБазовое решение — O(n²), оптимальное — O(n log n).",
+  "hints": [
+   "dp[i] — длина LIS, оканчивающейся в i: dp[i] = 1 + max(dp[j]) по j < i с nums[j] < nums[i]. Это O(n²).",
+   "O(n log n): массив tails, где tails[k] — минимальный хвост возрастающей подпоследовательности длины k+1. Для каждого x: bisect_left(tails, x) — заменить или дописать."
+  ]
+ },
+ {
+  "id": 59,
+  "slug": "unique_paths",
+  "title": "Unique Paths",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/unique-paths/",
+  "premium": false,
+  "topic": "10_dp",
+  "topic_title": "Динамическое программирование",
+  "path": "problems/10_dp/unique_paths.py",
+  "statement": "Робот стоит в левом верхнем углу сетки m x n и может ходить только вправо или вниз.\nСколько различных путей ведёт в правый нижний угол?\n\n    m = 3, n = 7  ->  28\n    m = 3, n = 2  ->  3",
+  "hints": [
+   "В клетку можно прийти только сверху или слева.",
+   "dp[r][c] = dp[r-1][c] + dp[r][c-1], первая строка и столбец — единицы; хватит одной строки dp. Или комбинаторика: C(m+n-2, m-1)."
+  ]
+ },
+ {
+  "id": 60,
+  "slug": "longest_common_subsequence",
+  "title": "Longest Common Subsequence",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/longest-common-subsequence/",
+  "premium": false,
+  "topic": "10_dp",
+  "topic_title": "Динамическое программирование",
+  "path": "problems/10_dp/longest_common_subsequence.py",
+  "statement": "Даны строки text1 и text2. Верните длину их наибольшей общей подпоследовательности\n(символы в том же порядке, но не обязательно подряд), или 0, если общих символов нет.\n\n    text1 = \"abcde\", text2 = \"ace\"  ->  3   (\"ace\")\n    text1 = \"abc\", text2 = \"def\"    ->  0",
+  "hints": [
+   "Сравните последние символы: если равны — они входят в LCS; иначе один из них можно выбросить.",
+   "dp[i][j] = dp[i-1][j-1] + 1 при text1[i-1] == text2[j-1], иначе max(dp[i-1][j], dp[i][j-1]). O(n·m), можно хранить две строки."
+  ]
+ },
+ {
+  "id": 61,
+  "slug": "maximum_subarray",
+  "title": "Maximum Subarray",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/maximum-subarray/",
+  "premium": false,
+  "topic": "11_greedy_intervals",
+  "topic_title": "Жадные алгоритмы и интервалы",
+  "path": "problems/11_greedy_intervals/maximum_subarray.py",
+  "statement": "Дан массив nums. Найдите непустой подмассив (непрерывный) с наибольшей суммой\nи верните эту сумму.\n\n    nums = [-2, 1, -3, 4, -1, 2, 1, -5, 4]  ->  6   ([4, -1, 2, 1])\n    nums = [5, 4, -1, 7, 8]                 ->  23\n\nОжидается O(n).",
+  "hints": [
+   "Если сумма текущего подмассива стала отрицательной, имеет ли смысл продолжать его?",
+   "Алгоритм Кадане: cur = max(x, cur + x), best = max(best, cur). Начинайте с nums[0], чтобы работало на всех отрицательных."
+  ]
+ },
+ {
+  "id": 62,
+  "slug": "jump_game",
+  "title": "Jump Game",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/jump-game/",
+  "premium": false,
+  "topic": "11_greedy_intervals",
+  "topic_title": "Жадные алгоритмы и интервалы",
+  "path": "problems/11_greedy_intervals/jump_game.py",
+  "statement": "Вы стоите на индексе 0 массива nums; nums[i] — максимальная длина прыжка из i.\nВерните True, если можно добраться до последнего индекса.\n\n    nums = [2, 3, 1, 1, 4]  ->  True\n    nums = [3, 2, 1, 0, 4]  ->  False\n\nОжидается O(n).",
+  "hints": [
+   "Перебор всех прыжков экспоненциален. Что достаточно знать о пройденном префиксе?",
+   "Жадно: храните самый дальний достижимый индекс reach; если i > reach — застряли, иначе reach = max(reach, i + nums[i])."
+  ]
+ },
+ {
+  "id": 63,
+  "slug": "insert_interval",
+  "title": "Insert Interval",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/insert-interval/",
+  "premium": false,
+  "topic": "11_greedy_intervals",
+  "topic_title": "Жадные алгоритмы и интервалы",
+  "path": "problems/11_greedy_intervals/insert_interval.py",
+  "statement": "Дан отсортированный по началу список непересекающихся интервалов intervals и\nновый интервал new_interval. Вставьте его, объединив пересечения, и верните\nотсортированный список непересекающихся интервалов.\n\n    intervals = [[1, 3], [6, 9]], new_interval = [2, 5]  ->  [[1, 5], [6, 9]]\n    intervals = [[1, 2], [3, 5], [6, 7], [8, 10], [12, 16]], new_interval = [4, 8]\n    ->  [[1, 2], [3, 10], [12, 16]]",
+  "hints": [
+   "Интервалы делятся на три группы: целиком левее нового, пересекающиеся с ним и целиком правее.",
+   "Один проход: добавить все с end < new.start; поглотить пересекающиеся (start <= new.end), расширяя new через min/max; добавить new; добавить остальные."
+  ]
+ },
+ {
+  "id": 64,
+  "slug": "merge_intervals",
+  "title": "Merge Intervals",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/merge-intervals/",
+  "premium": false,
+  "topic": "11_greedy_intervals",
+  "topic_title": "Жадные алгоритмы и интервалы",
+  "path": "problems/11_greedy_intervals/merge_intervals.py",
+  "statement": "Дан список интервалов [start, end] (в произвольном порядке). Объедините все\nпересекающиеся (в том числе касающиеся) интервалы и верните результат.\nПорядок интервалов в ответе не важен.\n\n    intervals = [[1, 3], [2, 6], [8, 10], [15, 18]]  ->  [[1, 6], [8, 10], [15, 18]]\n    intervals = [[1, 4], [4, 5]]                     ->  [[1, 5]]",
+  "hints": [
+   "После сортировки по началу пересекающиеся интервалы окажутся рядом.",
+   "Отсортируйте по start; идите по списку: если start <= конца последнего в ответе — расширьте его end = max(...), иначе добавьте новый."
+  ]
+ },
+ {
+  "id": 65,
+  "slug": "non_overlapping_intervals",
+  "title": "Non-overlapping Intervals",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/non-overlapping-intervals/",
+  "premium": false,
+  "topic": "11_greedy_intervals",
+  "topic_title": "Жадные алгоритмы и интервалы",
+  "path": "problems/11_greedy_intervals/non_overlapping_intervals.py",
+  "statement": "Дан список интервалов. Верните минимальное число интервалов, которые нужно удалить,\nчтобы оставшиеся не пересекались. Касание ([1, 2] и [2, 3]) пересечением не считается.\n\n    intervals = [[1, 2], [2, 3], [3, 4], [1, 3]]  ->  1\n    intervals = [[1, 2], [1, 2], [1, 2]]          ->  2",
+  "hints": [
+   "Эквивалентно: оставить максимальное число непересекающихся интервалов. Какой интервал выгоднее оставить первым?",
+   "Сортировка по концу; жадно берите интервал, если его start >= конца последнего взятого, иначе удаляйте. Ответ — число удалённых."
+  ]
+ },
+ {
+  "id": 66,
+  "slug": "meeting_rooms",
+  "title": "Meeting Rooms",
+  "difficulty": "Easy",
+  "url": "https://leetcode.com/problems/meeting-rooms/",
+  "premium": true,
+  "topic": "11_greedy_intervals",
+  "topic_title": "Жадные алгоритмы и интервалы",
+  "path": "problems/11_greedy_intervals/meeting_rooms.py",
+  "statement": "Дан список встреч [start, end]. Может ли один человек посетить все встречи?\nВстреча, начинающаяся ровно в момент окончания другой, — не пересечение.\n\n    intervals = [[0, 30], [5, 10], [15, 20]]  ->  False\n    intervals = [[7, 10], [2, 4]]             ->  True",
+  "hints": [
+   "Если отсортировать встречи по началу, где искать конфликт?",
+   "Сортировка по start, затем проверка соседей: intervals[i].start < intervals[i-1].end -> False."
+  ]
+ },
+ {
+  "id": 67,
+  "slug": "meeting_rooms_ii",
+  "title": "Meeting Rooms II",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/meeting-rooms-ii/",
+  "premium": true,
+  "topic": "11_greedy_intervals",
+  "topic_title": "Жадные алгоритмы и интервалы",
+  "path": "problems/11_greedy_intervals/meeting_rooms_ii.py",
+  "statement": "Дан список встреч [start, end]. Верните минимальное число переговорных, чтобы\nпровести все встречи. Встреча, начинающаяся ровно в момент окончания другой,\nможет занять ту же комнату.\n\n    intervals = [[0, 30], [5, 10], [15, 20]]  ->  2\n    intervals = [[7, 10], [2, 4]]             ->  1",
+  "hints": [
+   "Ответ — максимальное число встреч, идущих одновременно.",
+   "Сортировка по start + min-куча концов: если самая ранняя встреча закончилась (heap[0] <= start) — освобождаем комнату. Ответ — максимальный размер кучи. Или два отсортированных массива starts/ends."
+  ]
+ },
+ {
+  "id": 68,
+  "slug": "rotate_image",
+  "title": "Rotate Image",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/rotate-image/",
+  "premium": false,
+  "topic": "12_matrix_bits",
+  "topic_title": "Матрицы и биты",
+  "path": "problems/12_matrix_bits/rotate_image.py",
+  "statement": "Дана квадратная матрица n x n. Поверните её на 90° по часовой стрелке на месте\n(изменяя переданную матрицу, без создания новой). Функция ничего не возвращает.\n\n    matrix = [[1, 2, 3],        [[7, 4, 1],\n              [4, 5, 6],   ->    [8, 5, 2],\n              [7, 8, 9]]         [9, 6, 3]]",
+  "hints": [
+   "Поворот можно разложить на два простых отражения.",
+   "Транспонируйте (matrix[i][j] <-> matrix[j][i] для j > i), затем разверните каждую строку. Альтернатива — циклический обмен четвёрок по слоям."
+  ]
+ },
+ {
+  "id": 69,
+  "slug": "spiral_matrix",
+  "title": "Spiral Matrix",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/spiral-matrix/",
+  "premium": false,
+  "topic": "12_matrix_bits",
+  "topic_title": "Матрицы и биты",
+  "path": "problems/12_matrix_bits/spiral_matrix.py",
+  "statement": "Дана матрица m x n. Верните её элементы в порядке обхода по спирали\nпо часовой стрелке, начиная с левого верхнего угла.\n\n    matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]  ->  [1, 2, 3, 6, 9, 8, 7, 4, 5]\n    matrix = [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]]\n    ->  [1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7]",
+  "hints": [
+   "Держите четыре границы: top, bottom, left, right — и сужайте их после каждой стороны.",
+   "Пока top <= bottom и left <= right: верх слева направо, правый столбец вниз, затем — только если строки/столбцы ещё остались — низ справа налево и левый столбец вверх."
+  ]
+ },
+ {
+  "id": 70,
+  "slug": "set_matrix_zeroes",
+  "title": "Set Matrix Zeroes",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/set-matrix-zeroes/",
+  "premium": false,
+  "topic": "12_matrix_bits",
+  "topic_title": "Матрицы и биты",
+  "path": "problems/12_matrix_bits/set_matrix_zeroes.py",
+  "statement": "Дана матрица m x n. Если элемент равен 0, обнулите всю его строку и весь столбец.\nИзменяйте матрицу на месте, функция ничего не возвращает.\n\n    matrix = [[1, 1, 1], [1, 0, 1], [1, 1, 1]]  ->  [[1, 0, 1], [0, 0, 0], [1, 0, 1]]\n\nПопробуйте с O(1) доп. памяти.",
+  "hints": [
+   "Если обнулять сразу, новые нули испортят дальнейший проход. Сначала запомните, какие строки и столбцы обнулить.",
+   "O(m+n): два множества. O(1): используйте первую строку и первый столбец как маркеры, отдельно запомнив, нужно ли обнулить их самих."
+  ]
+ },
+ {
+  "id": 71,
+  "slug": "number_of_1_bits",
+  "title": "Number of 1 Bits",
+  "difficulty": "Easy",
+  "url": "https://leetcode.com/problems/number-of-1-bits/",
+  "premium": false,
+  "topic": "12_matrix_bits",
+  "topic_title": "Матрицы и биты",
+  "path": "problems/12_matrix_bits/number_of_1_bits.py",
+  "statement": "Дано неотрицательное 32-битное число n. Верните количество единичных битов\nв его двоичной записи (вес Хэмминга).\n\n    n = 11   ->  3   (1011)\n    n = 128  ->  1   (10000000)",
+  "hints": [
+   "Можно проверять младший бит (n & 1) и сдвигать n вправо.",
+   "Трюк: n & (n - 1) сбрасывает младшую единицу — цикл выполнится ровно столько раз, сколько единиц."
+  ]
+ },
+ {
+  "id": 72,
+  "slug": "counting_bits",
+  "title": "Counting Bits",
+  "difficulty": "Easy",
+  "url": "https://leetcode.com/problems/counting-bits/",
+  "premium": false,
+  "topic": "12_matrix_bits",
+  "topic_title": "Матрицы и биты",
+  "path": "problems/12_matrix_bits/counting_bits.py",
+  "statement": "Дано число n. Верните массив ans длины n + 1, где ans[i] — число единичных битов\nв двоичной записи i.\n\n    n = 2  ->  [0, 1, 1]\n    n = 5  ->  [0, 1, 1, 2, 1, 2]\n\nОжидается O(n) (без подсчёта битов каждого числа отдельно).",
+  "hints": [
+   "Связано ли число единиц в i с уже посчитанным ответом для меньшего числа?",
+   "ans[i] = ans[i >> 1] + (i & 1). Или ans[i] = ans[i & (i - 1)] + 1."
+  ]
+ },
+ {
+  "id": 73,
+  "slug": "reverse_bits",
+  "title": "Reverse Bits",
+  "difficulty": "Easy",
+  "url": "https://leetcode.com/problems/reverse-bits/",
+  "premium": false,
+  "topic": "12_matrix_bits",
+  "topic_title": "Матрицы и биты",
+  "path": "problems/12_matrix_bits/reverse_bits.py",
+  "statement": "Дано 32-битное беззнаковое число n. Разверните порядок его 32 битов и верните\nполученное число.\n\n    n = 43261596 (00000010100101000001111010011100)\n    ->  964176192 (00111001011110000010100101000000)",
+  "hints": [
+   "Берите биты n с младшего и дописывайте их в результат с другой стороны.",
+   "32 итерации: res = (res << 1) | (n & 1); n >>= 1. Важно делать ровно 32 шага, даже если n стал нулём."
+  ]
+ },
+ {
+  "id": 74,
+  "slug": "missing_number",
+  "title": "Missing Number",
+  "difficulty": "Easy",
+  "url": "https://leetcode.com/problems/missing-number/",
+  "premium": false,
+  "topic": "12_matrix_bits",
+  "topic_title": "Матрицы и биты",
+  "path": "problems/12_matrix_bits/missing_number.py",
+  "statement": "Дан массив nums из n различных чисел в диапазоне [0, n]. Ровно одно число из\nдиапазона отсутствует — верните его.\n\n    nums = [3, 0, 1]  ->  2\n    nums = [0, 1]     ->  2\n\nОжидается O(n) по времени и O(1) памяти.",
+  "hints": [
+   "Сумма чисел от 0 до n известна заранее.",
+   "Ответ = n(n+1)/2 - sum(nums). Или XOR всех индексов 0..n и всех элементов — пары сократятся, останется пропущенное."
+  ]
+ },
+ {
+  "id": 75,
+  "slug": "sum_of_two_integers",
+  "title": "Sum of Two Integers",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/sum-of-two-integers/",
+  "premium": false,
+  "topic": "12_matrix_bits",
+  "topic_title": "Матрицы и биты",
+  "path": "problems/12_matrix_bits/sum_of_two_integers.py",
+  "statement": "Даны целые a и b (в пределах 32-битного знакового). Верните a + b, не используя\nоператоры + и - (а также sum()).\n\n    a = 1, b = 2   ->  3\n    a = -2, b = -3 ->  -5\n\nТест проверяет исходник функции: в нём не должно быть +, -, +=, -= и sum.",
+  "hints": [
+   "Сложение в столбик в двоичной системе: XOR даёт сумму без переносов, AND — где возникают переносы.",
+   "Повторяйте a, b = a ^ b, (a & b) << 1, пока b != 0. В Python числа бесконечные: работайте с маской 0xFFFFFFFF и в конце верните отрицательное через ~(a ^ mask), если старший бит установлен."
+  ]
+ }
+]
